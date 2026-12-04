@@ -411,15 +411,25 @@
     </div>
   </div>
 
-  <!-- NOVA SEÇÃO PRÓXIMOS TÍTULOS -->
+  <!-- NOVA SEÇÃO PRÓXIMAS CHANCES -->
   <div class="proximos-titulos">
-    <h3>Próximos Possíveis Títulos</h3>
+    <h3>Próximas Chances</h3>
 
-    <div class="titulo-item eliminado" id="sul-americana">
-      <div class="ribbon-eliminado">ELIMINADO</div>
+    <div class="titulo-item" id="carioca">
+      <div>
+        <div class="titulo-nome">🏆 Campeonato Carioca</div>
+        <div class="titulo-data">07 de Março de 2027</div>
+      </div>
+      <div>
+        <div class="dias-faltam" id="dias-carioca">—</div>
+        <div class="dias-faltam-label">DIAS</div>
+      </div>
+    </div>
+
+    <div class="titulo-item" id="sul-americana">
       <div>
         <div class="titulo-nome">🏆 Copa Sul-Americana</div>
-        <div class="titulo-data">21 de Novembro de 2026</div>
+        <div class="titulo-data">20 de Novembro de 2027</div>
       </div>
       <div>
         <div class="dias-faltam" id="dias-sul">—</div>
@@ -427,26 +437,24 @@
       </div>
     </div>
 
-    <div class="titulo-item eliminado" id="brasileirao">
-      <div class="ribbon-eliminado">não foi desta vez</div>
+    <div class="titulo-item" id="brasileirao">
       <div>
         <div class="titulo-nome">🏆 Campeonato Brasileiro</div>
-        <div class="titulo-data">02 de Dezembro de 2026</div>
+        <div class="titulo-data">01 de Dezembro de 2027</div>
       </div>
       <div>
-        <div class="dias-faltam">—</div>
+        <div class="dias-faltam" id="dias-brasileirao">—</div>
         <div class="dias-faltam-label">DIAS</div>
       </div>
     </div>
 
-    <div class="titulo-item eliminado" id="copa-brasil">
-      <div class="ribbon-eliminado">ELIMINADO</div>
+    <div class="titulo-item" id="copa-brasil">
       <div>
         <div class="titulo-nome">🏆 Copa do Brasil</div>
-        <div class="titulo-data">06 de Dezembro de 2026</div>
+        <div class="titulo-data">05 de Dezembro de 2027</div>
       </div>
       <div>
-        <div class="dias-faltam">—</div>
+        <div class="dias-faltam" id="dias-copabra">—</div>
         <div class="dias-faltam-label">DIAS</div>
       </div>
     </div>
@@ -456,6 +464,12 @@
 
   <script>
     const tituloDate = new Date('2016-05-08T00:00:00');
+    const proximasChances = {
+      'dias-carioca': new Date('2027-03-07T00:00:00'),
+      'dias-sul': new Date('2027-11-20T00:00:00'),
+      'dias-brasileirao': new Date('2027-12-01T00:00:00'),
+      'dias-copabra': new Date('2027-12-05T00:00:00'),
+    };
 
     function pad(n) { return String(n).padStart(2, '0'); }
 
@@ -489,6 +503,11 @@
       document.getElementById('horas').textContent = totalHoras.toLocaleString('pt-BR');
       document.getElementById('minutos').textContent = totalMinutos.toLocaleString('pt-BR');
       document.getElementById('segundos').textContent = totalSegundos.toLocaleString('pt-BR');
+
+      for (const [id, data] of Object.entries(proximasChances)) {
+        const dias = Math.max(0, Math.floor((data - agora) / (1000 * 60 * 60 * 24)));
+        document.getElementById(id).textContent = dias.toLocaleString('pt-BR');
+      }
     }
 
     atualizar();
